@@ -1,6 +1,6 @@
 package com.mycuteblog.model;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.Date;
 
 @Entity
@@ -9,6 +9,7 @@ public class ApiRequest {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+    
     @Column(name="request_time")
     private Date requestTime;
 

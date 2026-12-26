@@ -3,7 +3,6 @@ package com.mycuteblog.service.impl;
 import com.mycuteblog.dao.ApiRequestDao;
 import com.mycuteblog.model.ApiRequest;
 import com.mycuteblog.service.ApiRequestService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,8 +10,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ApiRequestServiceImpl implements ApiRequestService {
 
-    @Autowired
-    private ApiRequestDao apiRequestDao;
+    private final ApiRequestDao apiRequestDao;
+
+    public ApiRequestServiceImpl(ApiRequestDao apiRequestDao) {
+        this.apiRequestDao = apiRequestDao;
+    }
 
     @Override
     public void create(ApiRequest apiRequest) {

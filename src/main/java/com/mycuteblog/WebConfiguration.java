@@ -1,15 +1,18 @@
 package com.mycuteblog;
 
-import org.h2.server.web.WebServlet;
-import org.springframework.boot.context.embedded.ServletRegistrationBean;
+import org.h2.server.web.JakartaWebServlet;
+import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 @Configuration
 public class WebConfiguration {
+
     @Bean
-    ServletRegistrationBean h2servletRegistration(){
-        ServletRegistrationBean registrationBean = new ServletRegistrationBean( new WebServlet());
-        registrationBean.addUrlMappings("/console/*");
+    ServletRegistrationBean<JakartaWebServlet> h2servletRegistration() {
+        ServletRegistrationBean<JakartaWebServlet> registrationBean = new ServletRegistrationBean<>(
+                new JakartaWebServlet());
+        registrationBean.addUrlMappings("/h2console/*");
         return registrationBean;
     }
 }
